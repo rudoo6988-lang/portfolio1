@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK Sarfaraz Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#12121e;color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+
+/* TOP ICONS */
+.top-contact-icons{
+position:fixed;top:20px;right:20px;display:flex;gap:15px;z-index:200;
+}
+.top-contact-icons a{color:#fff;font-size:1.4rem;transition:.3s;}
+.top-contact-icons a:hover{color:#2b8cff;transform:scale(1.2);}
+
+/* HEADER */
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 40px;position:sticky;top:0;z-index:100;
+background:rgba(18,18,30,.95);backdrop-filter:blur(10px);
+border-bottom:1px solid #333;box-shadow:0 0 15px rgba(0,0,0,.4);
+}
+header h1{
+font-size:2rem;background:linear-gradient(90deg,#da22ff,#9733ee,#2b8cff);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+cursor:pointer;
+}
+
+/* SECTIONS */
+section{padding:80px 20px;text-align:center;}
+.section-title{
+font-size:2rem;margin-bottom:40px;
+background:linear-gradient(90deg,#da22ff,#2b8cff);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+position:relative;
+}
+.section-title::after{
+content:'';width:80px;height:3px;background:#2b8cff;
+margin:10px auto 0 auto;display:block;border-radius:2px;
+}
+
+/* HERO */
+#home{
+min-height:90vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+}
+.roles{font-weight:600;color:#00d9f9;font-size:1.4rem;margin:20px 0;}
+.roles span{color:#ff59c7;}
+
+/* HERO BUTTONS */
+.hero-buttons{display:flex;margin-top:30px;gap:20px;}
+.hero-buttons button{
+padding:10px 25px;border:none;border-radius:30px;
+background:linear-gradient(90deg,#da22ff,#2b8cff);
+font-weight:600;color:#fff;cursor:pointer;transition:.3s;
+}
+.hero-buttons button:hover{opacity:.8;}
+
+/* ABOUT */
+.about{
+max-width:700px;margin:0 auto;font-size:1rem;line-height:1.6;
+color:#ddd;opacity:0;transform:translateY(40px);
+transition:.8s;
+}
+.about.show{opacity:1;transform:translateY(0);}
+
+/* SKILLS */
+.skills-container{
+max-width:700px;margin:0 auto 60px auto;
+display:flex;flex-wrap:wrap;justify-content:center;gap:15px;
+}
+.skill-box{
+background:#18182f;padding:12px 20px;border-radius:10px;
+font-weight:600;min-width:120px;cursor:default;transition:.3s;
+}
+.skill-box:hover{background:linear-gradient(90deg,#da22ff,#2b8cff);}
+
+/* PROJECTS */
+.project-card{
+background:#18182f;padding:25px;border-radius:15px;
+max-width:600px;margin:15px auto;text-align:left;
+cursor:pointer;transition:.3s;
+}
+.project-card:hover{
+transform:translateY(-10px);box-shadow:0 0 25px #2b8cff;
+}
+
+/* CONTACT */
+.contact-container{
+max-width:500px;margin:0 auto;background:#18182f;padding:30px;
+border-radius:15px;box-shadow:0 0 20px rgba(43,140,255,.3);
+text-align:left;
+}
+.contact-container input,
+.contact-container textarea{
+width:100%;padding:12px;margin-bottom:15px;border:none;border-radius:10px;
+background:#12121e;color:#fff;font-size:1rem;
+}
+.contact-container button{
+width:100%;padding:12px;border:none;border-radius:25px;
+background:linear-gradient(90deg,#da22ff,#2b8cff);
+font-weight:600;color:#fff;cursor:pointer;transition:.3s;
+}
+.contact-container button:hover{opacity:.8;}
+
+footer{text-align:center;margin-top:60px;color:#555;font-size:.9rem;}
+
+.cursor{display:inline-block;background:#00d9f9;width:3px;margin-left:3px;animation:blink .7s infinite;}
+@keyframes blink{0%,50%,100%{opacity:1;}25%,75%{opacity:0;}}
+
+@media(max-width:480px){
+.skill-box{min-width:90px;padding:10px 14px;font-size:.9rem;}
+.hero-buttons{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP ICONS -->
+<div class="top-contact-icons">
+  <a href="https://www.instagram.com/sarfaraz.obn" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.linkedin.com/in/sk-sarfaraz-962934368" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <a href="https://x.com/sksarfaraz69" target="_blank"><i class="fab fa-x-twitter"></i></a>
+  <a href="mailto:ssk486494@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+
+<header>
+  <h1>SK <span style="color:#2b8cff;">Sarfaraz</span></h1>
+</header>
+
+<section id="home">
+  <div class="roles" id="typing"></div>
+  <div class="hero-buttons">
+    <button onclick="scrollToProjects()">Projects</button>
+    <button onclick="scrollToContact()">Get In Touch</button>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <p class="about">
+    I am a passionate creative designer and developer specializing in PFP and banner design, app development, and video editing.
+    I enjoy transforming ideas into engaging digital experiences.
+  </p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-container">
+    <div class="skill-box">HTML</div>
+    <div class="skill-box">CSS</div>
+    <div class="skill-box">JavaScript</div>
+    <div class="skill-box">Dart</div>
+    <div class="skill-box">Python</div>
+    <div class="skill-box">Node.js</div>
+    <div class="skill-box">Java</div>
+    <div class="skill-box">PFP Design</div>
+    <div class="skill-box">Banner Design</div>
+    <div class="skill-box">Video Editing</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="project-card">Coming soon – My amazing projects will appear here.</div>
+  <div class="project-card">Example App / Design Preview / Video Highlight</div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-container">
+    <h3>Get In Touch</h3>
+
+    <form id="contactForm">
+      <input type="text" name="user_name" placeholder="Your Name" required>
+      <input type="email" name="user_email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="formStatus" style="margin-top:10px;"></p>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 SK Sarfaraz. All rights reserved.
+</footer>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("FgDCpcB8vk7TwF25e"); // your PUBLIC key only
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_0n3lnfi",   // your Service ID
+    "template_glgf8ll",  // your Template ID
+    this
+  )
+  .then(function() {
+      document.getElementById("formStatus").innerText = "Message sent successfully!";
+      document.getElementById("formStatus").className = "success";
+      document.getElementById("contactForm").reset();
+  }, function(error) {
+      document.getElementById("formStatus").innerText = "Something went wrong.";
+      document.getElementById("formStatus").className = "error";
+      console.error('FAILED...', error);
+  });
+});
+
+function scrollToContact(){
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function scrollToProjects(){
+  document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+}
+
+// typing animation
+const roles=["PFP Designer","Banner Designer","App Developer","Video Editor"];
+let i=0, current="";
+const typingEl=document.getElementById("typing");
+let del=false;
+
+function type(){
+  let full=roles[i];
+  if(del){ current=full.substring(0,current.length-1); }
+  else{ current=full.substring(0,current.length+1); }
+
+  typingEl.innerHTML=current+'<span class="cursor"></span>';
+  let speed = del ? 50 : 150;
+
+  if(!del && current===full){ del=true; speed=1000; }
+  if(del && current===""){ del=false; i=(i+1)%roles.length; speed=500; }
+
+  setTimeout(type, speed);
+}
+type();
+
+window.addEventListener("scroll",()=>{
+  const about=document.querySelector(".about");
+  const top=about.getBoundingClientRect().top;
+  if(top < window.innerHeight - 50) about.classList.add("show");
+});
+</script>
+
+<style>
+  #formStatus.success {
+    color: #4caf50;
+    font-weight: 600;
+  }
+  #formStatus.error {
+    color: #ff5252;
+    font-weight: 600;
+  }
+</style>
+
+</body>
+</html>
